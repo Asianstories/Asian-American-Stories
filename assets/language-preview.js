@@ -1,0 +1,22 @@
+(()=>{
+  const translations={
+    '在这里，仍是异乡':'Still a Stranger Here','序言':'Prologue','时间线':'Timeline','人口地图':'Population','目录':'Chapters','纪念':'In Memory','互助':'Community','关于':'About',
+    '第一章 · 初到纽约':'Chapter 1 · Arriving in New York','第二章 · 被拒绝的人':'Chapter 2 · Those Turned Away','第三章 · 影像与想象':'Chapter 3 · Images and Imagination','第四章 · 门开了一点':'Chapter 4 · A Door Opens','第五章 · 新的纽约':'Chapter 5 · A New New York','第六章 · 走到今天':'Chapter 6 · The Present Day',
+    '在这里，':'Here,','仍是':'still a ','异乡。':'stranger.','一座城市，一段移民史。':'One city, many immigrant stories.','关于离开、生活，与寻找归属。':'Stories of leaving, living, and finding belonging.','开始阅读':'Begin reading','一段关于纽约的故事':'A story about New York','向下滑动 ↓':'Scroll down ↓',
+    '序言 / PROLOGUE':'PROLOGUE','如果有一天，':'Imagine that one day,','你必须':'you had to ','离开家乡。':'leave home.','不是因为想去远方看看，':'Not because you wanted to see the world,','而是因为你想让自己和家人过上更好的生活。':'but because you wanted a better life for yourself and your family.',
+    '你来到纽约，找到一份工作。':'You arrive in New York and find a job.','早上出门，晚上回家，日子一点点安定下来。':'You leave in the morning and come home at night. Gradually, life settles into a routine.','后来，你开始习惯这座城市。':'In time, you grow accustomed to the city.','知道哪家超市的菜便宜，也认识了楼下的邻居。':'You know which grocery store has the best prices, and you know your downstairs neighbor.',
+    '直到有一天，下班坐地铁时，':'Then one day, on the subway after work,','你听见有人朝你喊：':'you hear someone shout at you:','“滚回你的国家。”':'“Go back to your country.”','你低下头，没有回应。':'You lower your head and say nothing.','走出地铁站，你给家里打了个电话。':'After leaving the station, you call home.','他们问你最近怎么样。':'They ask how you have been.','你说，挺好的。':'You say, “I’m fine.”','挂断电话后，你站在街头，':'After hanging up, you stand on the street,','看着来来往往的人。':'watching people pass by.',
+    '你已经在这里生活了这么久，':'You have lived here for so long.','为什么还是像个外人？':'Why do you still feel like an outsider?','这是一段虚构情境。接下来，我们将一起走进真实的历史。':'This is a fictional scenario. What follows is grounded in real history.','先认识他们':'Meet them first',
+    '记住他们 / IN MEMORY':'IN MEMORY','他们曾经有':'They once had','自己的生活。':'lives of their own.','有人每天在厨房工作，惦记着远方的家人；有人喜欢笑，早上会自己准备好去上学；有人住在熟悉的社区；有人为了孩子，来到另一个国家工作。':'One person worked in a kitchen each day, thinking of family far away. One loved to smile and got herself ready for school. One lived in a familiar neighborhood. Another came to a different country to work for her child.','我们记住他们，是因为每个人都有自己的名字，有爱着的人，也有本来应该继续下去的日子。':'We remember them because each person had a name, people they loved, and days that should have continued.','这里按时间记录他们的故事。我们会尽力寻找家人、朋友和社区留下的记忆，也会如实注明仍在调查或尚未确认的事实。':'Their stories are presented in reverse chronological order. We will continue looking for memories shared by family, friends, and communities, and clearly identify facts that remain under investigation or unconfirmed.','点击名字，展开阅读。':'Select a name to read their story.'
+  };
+  Object.assign(translations,window.CHAPTER2_EN||{},window.MEMORIAL_EN||{},window.NEW_MEMORIAL_EN||{});
+  Object.assign(translations,window.CHAPTER1_EN||{});
+  const targets=['.nav','#top','#story','#remember','#chapter1','#chapter2'];
+  const originals=new Map();const scope=targets.flatMap(selector=>[...document.querySelectorAll(selector)]);
+  for(const root of scope){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){if(originals.has(node))continue;const source=node.nodeValue;const key=source.trim();if(Object.prototype.hasOwnProperty.call(translations,key))originals.set(node,{source,key});}}
+  const attributes=[];for(const root of scope){for(const el of root.querySelectorAll('[alt],[placeholder],[aria-label]'))for(const name of ['alt','placeholder','aria-label']){const source=el.getAttribute(name);if(source&&translations[source])attributes.push({el,name,source});}}
+  const button=document.querySelector('#language-toggle');const notice=document.querySelector('#language-notice');
+  let language='zh';
+  function setLanguage(next){language=next;for(const [node,{source,key}] of originals){const leading=source.match(/^\s*/)[0],trailing=source.match(/\s*$/)[0];node.nodeValue=next==='en'?leading+translations[key]+trailing:source;}for(const {el,name,source} of attributes)el.setAttribute(name,next==='en'?translations[source]:source);document.documentElement.lang=next==='en'?'en':'zh-CN';button.textContent=next==='zh'?'English':'中文';button.setAttribute('aria-label',next==='zh'?'Switch to English':'切换为中文');notice.hidden=next!=='en';}
+  button.addEventListener('click',()=>setLanguage(language==='zh'?'en':'zh'));
+})();
